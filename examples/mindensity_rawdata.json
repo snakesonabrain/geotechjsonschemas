@@ -1,0 +1,31 @@
+{
+    "contains_shells": true,
+    "method": "SPIRAL",
+    "testpoints": [
+        {
+            "Height mould [mm]": 154.55,
+            "Diameter mould [mm]": 152.05,
+            "Mass mould [kg]": 3.772,
+            "Mass sample and mould [kg]": 7.788
+        },
+        {
+            "Height mould [mm]": 154.81,
+            "Diameter mould [mm]": 152.07,
+            "Mass mould [kg]": 3.772,
+            "Mass sample and mould [kg]": 7.796
+        },
+        {
+            "Height mould [mm]": 154.49,
+            "Diameter mould [mm]": 152.05,
+            "Mass mould [kg]": 3.772,
+            "Mass sample and mould [kg]": 7.770
+        }
+    ],
+    "quality": {
+        "quality_class": "B",
+        "quality_score": 80
+    },
+    "execution": {
+        "execution_remarks": "Large diameter of funnel"
+    }
+}

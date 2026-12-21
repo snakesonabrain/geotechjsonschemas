@@ -52,8 +52,8 @@
         }
     ],
     "quality": {
-        "quality class": "B",
-        "quality score": 70
+        "quality_class": "B",
+        "quality_score": 70
     },
     "execution": {
         "execution_remarks": "Metadata not available"

@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/pocketpenetrometer_processed.json-schema",
+    "title": "Pocket penetrometer processed test data",
+    "description": "JSON schema for processed data of pocket penetrometer test",
+    "type": "object",
+    "properties": {
+        "testpoints": {
+            "description": "Array with results of the individual tests (different points on specimen)",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Su [kPa]": {
+                        "description": "Undrained shear strength of the soil",
+                        "type": "number"
+                    }
+                },
+                "required": ["Su [kPa]"]
+            }
+        },
+        "Average Su [kPa]": {
+            "description": "Average undrained shear strength (number used in reporting)",
+            "type": "number"
+        },
+        "quality": {
+            "description": "Test processing quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "processing": {
+            "description": "Test processing metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/processing.json-schema"
+        }
+    },
+    "required": ["Average Su [kPa]", "quality", "processing"]
+}

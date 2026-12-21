@@ -1,0 +1,40 @@
+{
+    "testpoints": [
+        {
+            "Sample mass [kg]": 4.016,
+            "Sample volume [m3]": 0.002806,
+            "Dry density [kg/m3]": 1431.07,
+            "Dry unit weight [kN/m3]": 14.04,
+            "Void ratio [-]": 0.852,
+            "Porosity [-]": 0.46
+        },
+        {
+            "Sample mass [kg]": 4.024,
+            "Sample volume [m3]": 0.002812,
+            "Dry density [kg/m3]": 1431.14,
+            "Dry unit weight [kN/m3]": 14.04,
+            "Void ratio [-]": 0.852,
+            "Porosity [-]": 0.46
+        },
+        {
+            "Sample mass [kg]": 3.998,
+            "Sample volume [m3]": 0.002805,
+            "Dry density [kg/m3]": 1425.21,
+            "Dry unit weight [kN/m3]": 13.98,
+            "Void ratio [-]": 0.859,
+            "Porosity [-]": 0.462
+        }
+    ],
+    "Sample mass [kg]": 4.013,
+    "Sample volume [m3]": 0.002808,
+    "Dry density [kg/m3]": 1429.14,
+    "Dry unit weight [kN/m3]": 14.02,
+    "Void ratio [-]": 0.854,
+    "Porosity [-]": 0.461,
+    "quality": {},
+    "processing": {
+        "processing_remarks": "",
+        "processed_by": "Bruno Stuyts",
+        "processing_date": "24/04/1983"
+    }
+}

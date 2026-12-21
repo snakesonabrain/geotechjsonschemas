@@ -23,10 +23,14 @@
             "description": "Average of the organic content tests (number used in reporting)",
             "type": "number"
         },
+        "quality": {
+            "description": "Test processing quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
         "processing": {
             "description": "Test processing metadata",
             "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/processing.json-schema"
         }
     },
-    "required": ["testpoints", "Average organic content [%]", "processing"]
+    "required": ["testpoints", "Average organic content [%]", "processing", "quality"]
 }

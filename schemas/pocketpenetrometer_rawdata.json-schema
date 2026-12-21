@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/pocketpenetrometer_rawdata.json-schema",
+    "title": "Pocket penetrometer test raw data",
+    "description": "JSON schema for raw data of pocket penetrometer test",
+    "type": "object",
+    "properties": {
+        "testpoints": {
+            "description": "Array with points of the individual tests (different locations on the specimen)",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Footing ID": {
+                        "description": "ID of the footing (from available calibrated footings)",
+                        "type": "string"
+                    },
+                    "Resistance [kg]": {
+                        "description": "Reading of the test (in kg)",
+                        "type": "number"
+                    }
+                },
+                "required": ["Footing ID", "Resistance [kg]"]
+            }
+        },
+        "quality": {
+            "description": "Test quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "execution": {
+            "description": "Test execution metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/execution.json-schema"
+        }
+    },
+    "required": ["testpoints", "quality", "execution"]
+}

@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/mindensity_processed.json-schema",
+    "title": "Minimum density processed",
+    "description": "JSON schema for processed data of a minimum dry density test",
+    "type": "object",
+    "properties": {
+        "testpoints": {
+            "description": "Array with results of the individual tests (different specimens, same order as in the raw data)",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Sample mass [kg]": {
+                        "description": "Mass of the specimen",
+                        "type": "number"
+                    },
+                    "Sample volume [m3]": {
+                        "description": "Volume of the specimen (inside volume of the mould)",
+                        "type": "number"
+                    },
+                    "Dry density [kg/m3]": {
+                        "description": "Minimum dry density of the specimen",
+                        "type": "number"
+                    },
+                    "Dry unit weight [kN/m3]": {
+                        "description": "Minimum dry unit weight of the specimen",
+                        "type": "number"
+                    },
+                    "Void ratio [-]": {
+                        "description": "Maximum void ratio of the specimen",
+                        "type": "number"
+                    },
+                    "Porosity [-]": {
+                        "description": "Maximum porosity of the specimen",
+                        "type": "number"
+                    }
+                },
+                "required": ["Sample mass [kg]", "Sample volume [m3]", "Dry density [kg/m3]", "Dry unit weight [kN/m3]", "Void ratio [-]", "Porosity [-]"]
+            },
+            "minItems": 3
+        },
+        "Sample mass [kg]": {
+            "description": "Mass of the sample (average)",
+            "type": "number"
+        },
+        "Sample volume [m3]": {
+            "description": "Volume of the sample (average)",
+            "type": "number"
+        },
+        "Dry density [kg/m3]": {
+            "description": "Minimum dry density of the sample (average)",
+            "type": "number"
+        },
+        "Dry unit weight [kN/m3]": {
+            "description": "Minimum dry unit weight of the sample (average)",
+            "type": "number"
+        },
+        "Void ratio [-]": {
+            "description": "Maximum void ratio of the soil (average)",
+            "type": "number"
+        },
+        "Porosity [-]": {
+            "description": "Maximum porosity of the soil (average)",
+            "type": "number"
+        },
+        "quality": {
+            "description": "Test processing quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "processing": {
+            "description": "Test processing metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/processing.json-schema"
+        }
+    },
+    "required": ["Sample mass [kg]", "Sample volume [m3]", "Dry density [kg/m3]", "Dry unit weight [kN/m3]", "Void ratio [-]", "Porosity [-]", "quality", "processing"]
+}

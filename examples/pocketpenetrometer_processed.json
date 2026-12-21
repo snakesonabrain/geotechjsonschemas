@@ -1,0 +1,18 @@
+{
+    "testpoints": [
+        {
+            "Su [kPa]": 20
+        },
+        {
+            "Su [kPa]": 30
+        },
+        {
+            "Su [kPa]": 10
+        }
+    ],
+    "Average Su [kPa]": 20,
+    "quality": {},
+    "processing": {
+        "processing_remarks": "No remarks"
+    }
+}

@@ -1,0 +1,74 @@
+{
+    "mindensity": {
+        "contains_shells": true,
+        "method": "SPIRAL",
+        "testpoints": [
+            {
+                "Height mould [mm]": 154.55,
+                "Diameter mould [mm]": 152.05,
+                "Mass mould [kg]": 3.772,
+                "Mass sample and mould [kg]": 7.788
+            },
+            {
+                "Height mould [mm]": 154.81,
+                "Diameter mould [mm]": 152.07,
+                "Mass mould [kg]": 3.772,
+                "Mass sample and mould [kg]": 7.796
+            },
+            {
+                "Height mould [mm]": 154.49,
+                "Diameter mould [mm]": 152.05,
+                "Mass mould [kg]": 3.772,
+                "Mass sample and mould [kg]": 7.77
+            }
+        ],
+        "quality": {
+            "quality_class": "B",
+            "quality_score": 80
+        },
+        "execution": {
+            "execution_remarks": "Large diameter of funnel"
+        }
+    },
+    "testpoints": [
+        {
+            "Plate thickness [mm]": 12.71,
+            "Distance mould top to plate top [mm]": [
+                11.62,
+                11.85,
+                11.7,
+                11.93
+            ],
+            "Mass sample and mould after vibration [kg]": 7.786
+        },
+        {
+            "Plate thickness [mm]": 12.7,
+            "Distance mould top to plate top [mm]": [
+                11.98,
+                12.1,
+                11.87,
+                12.05
+            ],
+            "Mass sample and mould after vibration [kg]": 7.795
+        },
+        {
+            "Plate thickness [mm]": 12.72,
+            "Distance mould top to plate top [mm]": [
+                11.21,
+                11.4,
+                11.35,
+                11.18
+            ],
+            "Mass sample and mould after vibration [kg]": 7.767
+        }
+    ],
+    "quality": {
+        "quality_class": "B",
+        "quality_score": 75
+    },
+    "execution": {
+        "execution_remarks": "Slight loss of fines along the plate edge for specimen 3",
+        "executed_by": "Bruno Stuyts",
+        "execution_date": "25/04/1983"
+    }
+}

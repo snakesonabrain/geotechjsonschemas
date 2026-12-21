@@ -1,0 +1,53 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/mindensity_rawdata.json-schema",
+    "title": "Minimum dry density test raw data",
+    "description": "JSON schema for raw data of the minimum dry density test",
+    "type": "object",
+    "properties": {
+        "contains_shells": {
+            "description": "Check to see whether the sample contains shell fragments",
+            "type": "boolean"
+        },
+        "method": {
+            "description": "Method used for preparing the sample. SPIRAL (for spiral filling), PULL (for pulling up a tube filled with soil) or INVERT (for inverting a cylinder filled with soil)",
+            "enum": ["SPIRAL", "PULL", "INVERT"]
+        },
+        "testpoints": {
+            "description": "Array with points of the individual tests (different specimens)",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Height mould [mm]": {
+                        "description": "Inside height of the mould",
+                        "type": "number"
+                    },
+                    "Diameter mould [mm]": {
+                        "description": "Inside diameter of the mould",
+                        "type": "number"
+                    },
+                    "Mass mould [kg]": {
+                        "description": "Mass of the mould",
+                        "type": "number"
+                    },
+                    "Mass sample and mould [kg]": {
+                        "description": "Mass of the sample and the mould combined",
+                        "type": "number"
+                    }
+                },
+                "required": ["Height mould [mm]", "Diameter mould [mm]", "Mass mould [kg]", "Mass sample and mould [kg]"]
+            },
+            "minItems": 3
+        },
+        "quality": {
+            "description": "Test quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "execution": {
+            "description": "Test execution metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/execution.json-schema"
+        }
+    },
+    "required": ["contains_shells", "method", "testpoints", "quality", "execution"]
+}

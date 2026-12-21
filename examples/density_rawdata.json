@@ -11,8 +11,8 @@
         "Mass container and dry soil [g]": 40.1
     },
     "quality": {
-        "quality class": "C",
-        "quality score": 70
+        "quality_class": "C",
+        "quality_score": 70
     },
     "execution": {
         "execution_remarks": ""

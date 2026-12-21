@@ -15,7 +15,7 @@
             "description": "Check to see whether carbonates are removed or not",
             "type": "boolean"},
         "organics_removed": {
-            "description": "Check to see whether carbonates are removed or not",
+            "description": "Check to see whether organics are removed or not",
             "type": "boolean"},
         "sieving_A_fraction": {
             "type": "object",

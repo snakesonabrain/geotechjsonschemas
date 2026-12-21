@@ -1,0 +1,20 @@
+{
+    "testpoints": [
+        {
+            "Footing ID": "A",
+            "Resistance [kg]": 8.3
+        },
+        {
+            "Footing ID": "A",
+            "Resistance [kg]": 8.1
+        },
+        {
+            "Footing ID": "A",
+            "Resistance [kg]": 8.5
+        }
+    ],
+    "quality": {},
+    "execution": {
+        "execution_remarks": "Execution metadata not available"
+    }
+ }

@@ -1,0 +1,97 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/maxdensity_vibratingtable_processed.json-schema",
+    "title": "Maximum density (vibrating table) processed",
+    "description": "JSON schema for processed data of a maximum dry density test with the vibrating table. The processed data of the preceding minimum dry density test is included in full.",
+    "type": "object",
+    "properties": {
+        "mindensity": {
+            "description": "Processed data of the preceding minimum dry density test on the same specimens",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/mindensity_processed.json-schema"
+        },
+        "testpoints": {
+            "description": "Array with results of the individual tests (different specimens, same order as in the raw data)",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Average distance mould top to plate top [mm]": {
+                        "description": "Average of the four distance measurements from the top of the mould to the top of the plate",
+                        "type": "number"
+                    },
+                    "Height reduction [mm]": {
+                        "description": "Reduction of the specimen height compared to the minimum density test (average distance + plate thickness)",
+                        "type": "number"
+                    },
+                    "Volume reduction [m3]": {
+                        "description": "Height reduction multiplied by the cross-sectional area of the mould",
+                        "type": "number"
+                    },
+                    "Sample volume [m3]": {
+                        "description": "Volume of the specimen after vibration (minimum density volume minus volume reduction)",
+                        "type": "number"
+                    },
+                    "Sample mass [kg]": {
+                        "description": "Mass of the specimen after vibration",
+                        "type": "number"
+                    },
+                    "Mass loss [%]": {
+                        "description": "Loss of mass during vibration, relative to the specimen mass in the minimum density test",
+                        "type": "number"
+                    },
+                    "Dry density [kg/m3]": {
+                        "description": "Maximum dry density of the specimen",
+                        "type": "number"
+                    },
+                    "Dry unit weight [kN/m3]": {
+                        "description": "Maximum dry unit weight of the specimen",
+                        "type": "number"
+                    },
+                    "Void ratio [-]": {
+                        "description": "Minimum void ratio of the specimen",
+                        "type": "number"
+                    },
+                    "Porosity [-]": {
+                        "description": "Minimum porosity of the specimen",
+                        "type": "number"
+                    }
+                },
+                "required": ["Average distance mould top to plate top [mm]", "Height reduction [mm]", "Volume reduction [m3]", "Sample volume [m3]", "Sample mass [kg]", "Mass loss [%]", "Dry density [kg/m3]", "Dry unit weight [kN/m3]", "Void ratio [-]", "Porosity [-]"]
+            },
+            "minItems": 3
+        },
+        "Sample mass [kg]": {
+            "description": "Mass of the sample after vibration (average)",
+            "type": "number"
+        },
+        "Sample volume [m3]": {
+            "description": "Volume of the sample after vibration (average)",
+            "type": "number"
+        },
+        "Dry density [kg/m3]": {
+            "description": "Maximum dry density of the sample (average)",
+            "type": "number"
+        },
+        "Dry unit weight [kN/m3]": {
+            "description": "Maximum dry unit weight of the sample (average)",
+            "type": "number"
+        },
+        "Void ratio [-]": {
+            "description": "Minimum void ratio of the soil (average)",
+            "type": "number"
+        },
+        "Porosity [-]": {
+            "description": "Minimum porosity of the soil (average)",
+            "type": "number"
+        },
+        "quality": {
+            "description": "Test processing quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "processing": {
+            "description": "Test processing metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/processing.json-schema"
+        }
+    },
+    "required": ["mindensity", "Sample mass [kg]", "Sample volume [m3]", "Dry density [kg/m3]", "Dry unit weight [kN/m3]", "Void ratio [-]", "Porosity [-]", "quality", "processing"]
+}

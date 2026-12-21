@@ -1,0 +1,95 @@
+{
+    "mindensity": {
+        "testpoints": [
+            {
+                "Sample mass [kg]": 4.016,
+                "Sample volume [m3]": 0.002806,
+                "Dry density [kg/m3]": 1431.07,
+                "Dry unit weight [kN/m3]": 14.04,
+                "Void ratio [-]": 0.852,
+                "Porosity [-]": 0.46
+            },
+            {
+                "Sample mass [kg]": 4.024,
+                "Sample volume [m3]": 0.002812,
+                "Dry density [kg/m3]": 1431.14,
+                "Dry unit weight [kN/m3]": 14.04,
+                "Void ratio [-]": 0.852,
+                "Porosity [-]": 0.46
+            },
+            {
+                "Sample mass [kg]": 3.998,
+                "Sample volume [m3]": 0.002805,
+                "Dry density [kg/m3]": 1425.21,
+                "Dry unit weight [kN/m3]": 13.98,
+                "Void ratio [-]": 0.859,
+                "Porosity [-]": 0.462
+            }
+        ],
+        "Sample mass [kg]": 4.013,
+        "Sample volume [m3]": 0.002808,
+        "Dry density [kg/m3]": 1429.14,
+        "Dry unit weight [kN/m3]": 14.02,
+        "Void ratio [-]": 0.854,
+        "Porosity [-]": 0.461,
+        "quality": {},
+        "processing": {
+            "processing_remarks": "",
+            "processed_by": "Bruno Stuyts",
+            "processing_date": "24/04/1983"
+        }
+    },
+    "testpoints": [
+        {
+            "Average distance mould top to plate top [mm]": 11.77,
+            "Height reduction [mm]": 24.48,
+            "Volume reduction [m3]": 0.000445,
+            "Sample volume [m3]": 0.002362,
+            "Sample mass [kg]": 4.014,
+            "Mass loss [%]": 0.05,
+            "Dry density [kg/m3]": 1699.63,
+            "Dry unit weight [kN/m3]": 16.67,
+            "Void ratio [-]": 0.559,
+            "Porosity [-]": 0.359
+        },
+        {
+            "Average distance mould top to plate top [mm]": 12.0,
+            "Height reduction [mm]": 24.7,
+            "Volume reduction [m3]": 0.000449,
+            "Sample volume [m3]": 0.002363,
+            "Sample mass [kg]": 4.023,
+            "Mass loss [%]": 0.02,
+            "Dry density [kg/m3]": 1702.4,
+            "Dry unit weight [kN/m3]": 16.7,
+            "Void ratio [-]": 0.557,
+            "Porosity [-]": 0.358
+        },
+        {
+            "Average distance mould top to plate top [mm]": 11.29,
+            "Height reduction [mm]": 24.01,
+            "Volume reduction [m3]": 0.000436,
+            "Sample volume [m3]": 0.002369,
+            "Sample mass [kg]": 3.995,
+            "Mass loss [%]": 0.08,
+            "Dry density [kg/m3]": 1686.14,
+            "Dry unit weight [kN/m3]": 16.54,
+            "Void ratio [-]": 0.572,
+            "Porosity [-]": 0.364
+        }
+    ],
+    "Sample mass [kg]": 4.011,
+    "Sample volume [m3]": 0.002365,
+    "Dry density [kg/m3]": 1696.06,
+    "Dry unit weight [kN/m3]": 16.64,
+    "Void ratio [-]": 0.562,
+    "Porosity [-]": 0.36,
+    "quality": {
+        "quality_class": "B",
+        "quality_score": 75
+    },
+    "processing": {
+        "processing_remarks": "Mass loss below 0.1% for all specimens",
+        "processed_by": "Bruno Stuyts",
+        "processing_date": "26/04/1983"
+    }
+}

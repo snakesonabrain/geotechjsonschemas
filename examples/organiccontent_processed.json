@@ -10,5 +10,6 @@
     "Average organic content [%]": 6.5,
     "processing": {
         "processing_remarks": "Oven had slightly higher temperature"
-    }
+    },
+    "quality": {}
 }

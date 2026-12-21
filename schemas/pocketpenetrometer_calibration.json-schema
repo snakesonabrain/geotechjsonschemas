@@ -1,0 +1,38 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/pocketpenetrometer_calibration.json-schema",
+    "title": "Calibration data for pocket penetrometer test",
+    "description": "JSON schema for calibration data for pocket penetrometer tests",
+    "type": "object",
+    "properties": {
+        "calibration": {
+            "description": "Metadata for the calibration",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/calibration.json-schema"
+        },
+        "data": {
+            "description": "Calibration data",
+            "type": "object",
+            "properties": {
+                "footings": {
+                    "description": "Array with pocket penetrometer calibrations",
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    },
+                    "properties": {
+                        "footing_id": {
+                            "description": "ID for a PP footing",
+                            "type": "string"
+                        },
+                        "footing_diameter": {
+                            "description": "Diamter of the footing in mm",
+                            "type": "number"
+                        }
+                    },
+                    "required": ["footing_id", "footing_diameter"]
+                }
+            }
+        }
+    },
+    "required": ["calibration", "data"]
+}

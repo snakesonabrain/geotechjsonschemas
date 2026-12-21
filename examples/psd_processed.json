@@ -11,8 +11,8 @@
     "Cc [-]": 3.201,
     "Fines content [%]": 64.5,
     "quality": {
-        "quality class": "A",
-        "quality score": 90
+        "quality_class": "A",
+        "quality_score": 90
     },
     "processing": {
         "processing_remarks": "Mismatch between sieving and hydrometer curve"

@@ -1,11 +1,11 @@
 {"$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/density_conditions.schema.json",
+ "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/density_conditions.json-schema",
  "title": "Conditions and assumptions for the wet density test",
  "description": "JSON schema for density conditions",
  "type": "object",
  "properties": {
         "Specific gravity solids [-]": {
-            "description": "Grain density used for settling calculation [kg/m3]",
+            "description": "Specific gravity used for settling calculation [-]",
             "type": "number"
         },
         "remarks": {
