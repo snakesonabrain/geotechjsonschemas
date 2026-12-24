@@ -1,0 +1,165 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/oedometer_ilt_rawdata.json-schema",
+    "title": "Incremental loading oedometer test raw data",
+    "description": "JSON schema for raw data of the one-dimensional consolidation test with incremental loading (ASTM D2435). The time series is one continuous log over all loading, unloading and reloading steps.",
+    "type": "object",
+    "properties": {
+        "device_settings": {
+            "description": "Settings logged by the acquisition software at the start of the test",
+            "type": "object",
+            "properties": {
+                "Top cap mass [g]": {
+                    "description": "Mass of the top cap resting on the specimen",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "Preload [g]": {
+                    "description": "Preload applied to the load hanger",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "Leverage [-]": {
+                    "description": "Lever arm ratio of the loading frame",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Sample diameter [mm]": {
+                    "description": "Specimen diameter entered in the acquisition software (used for the stress conversion)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "required": ["Top cap mass [g]", "Preload [g]", "Leverage [-]", "Sample diameter [mm]"]
+        },
+        "specimen": {
+            "description": "Initial dimensions and masses of the specimen in the oedometer ring",
+            "type": "object",
+            "properties": {
+                "Ring ID": {
+                    "description": "Identifier of the oedometer ring",
+                    "type": "string"
+                },
+                "Initial height [mm]": {
+                    "description": "Initial height of the specimen (height of the ring after trimming)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Ring mass [g]": {
+                    "description": "Mass of the empty ring",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "Mass ring and wet soil [g]": {
+                    "description": "Mass of the ring and the specimen before the test",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Mass ring and wet soil after test [g]": {
+                    "description": "Mass of the ring and the specimen after the test (check on water uptake or loss)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "required": ["Ring ID", "Initial height [mm]", "Ring mass [g]", "Mass ring and wet soil [g]"]
+        },
+        "watercontent_initial": {
+            "description": "Water content determinations on the trimmings before the test (one or more containers)",
+            "type": "array",
+            "items": {
+                "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/watercontent_rawdata.json-schema"
+            },
+            "minItems": 1
+        },
+        "watercontent_final": {
+            "description": "Water content determination on the whole specimen after the test (also gives the dry mass of the solids)",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/watercontent_rawdata.json-schema"
+        },
+        "inundation": {
+            "description": "Moment at which water was added to the cell",
+            "type": "object",
+            "properties": {
+                "Load step": {
+                    "description": "Load step during which the cell was inundated",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "Total elapsed time [s]": {
+                    "description": "Time since the start of the test at which the cell was inundated",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "Swelling observed": {
+                    "description": "Check to see whether swelling was observed after inundation",
+                    "type": "boolean"
+                }
+            },
+            "required": ["Load step", "Swelling observed"]
+        },
+        "timeseries": {
+            "description": "Continuous log of the test (cleaned export of the acquisition software). All arrays have one entry per reading.",
+            "type": "object",
+            "properties": {
+                "Total elapsed time [s]": {
+                    "description": "Time since the start of the test",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                },
+                "Elapsed time load step [s]": {
+                    "description": "Time since the start of the current load step",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                },
+                "Load step": {
+                    "description": "Load step number of the reading (refers to the test sequence in the test conditions)",
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "minItems": 1
+                },
+                "Displacement reading [mm]": {
+                    "description": "Reading of the vertical displacement transducer (decreases during compression)",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                },
+                "Main load [g]": {
+                    "description": "Weight on the load hanger",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                },
+                "Total stress [kPa]": {
+                    "description": "Applied vertical stress, as converted by the acquisition software",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": ["Total elapsed time [s]", "Elapsed time load step [s]", "Load step", "Displacement reading [mm]", "Main load [g]", "Total stress [kPa]"]
+        },
+        "quality": {
+            "description": "Test quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "execution": {
+            "description": "Test execution metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/execution.json-schema"
+        }
+    },
+    "required": ["device_settings", "specimen", "watercontent_initial", "watercontent_final", "timeseries", "quality", "execution"]
+}

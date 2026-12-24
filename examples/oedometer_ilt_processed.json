@@ -1,0 +1,456 @@
+{
+    "Mass of solids [g]": 90.94,
+    "Height of solids [mm]": 10.684,
+    "initial_state": {
+        "Height [mm]": 20.0,
+        "Water content [%]": 32.49,
+        "Wet density [kg/m3]": 1897.1,
+        "Dry density [kg/m3]": 1431.7,
+        "Void ratio [-]": 0.8719,
+        "Saturation [%]": 99.9
+    },
+    "final_state": {
+        "Height [mm]": 16.887,
+        "Water content [%]": 21.66,
+        "Wet density [kg/m3]": 2063.0,
+        "Dry density [kg/m3]": 1695.6,
+        "Void ratio [-]": 0.5805,
+        "Saturation [%]": 100.0
+    },
+    "elogp": {
+        "Load step": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ],
+        "Total stress [kPa]": [
+            1.26,
+            32.14,
+            63.03,
+            124.81,
+            32.14,
+            124.81,
+            279.25
+        ],
+        "Void ratio [-]": [
+            0.8716,
+            0.8153,
+            0.7773,
+            0.6883,
+            0.709,
+            0.6854,
+            0.5805
+        ]
+    },
+    "compression_index": {
+        "Value [-]": 0.3,
+        "Load steps": [
+            2,
+            3
+        ]
+    },
+    "recompression_index": {
+        "Value [-]": 0.0401,
+        "Load steps": [
+            4,
+            5
+        ]
+    },
+    "swelling_index": {
+        "Value [-]": 0.0351,
+        "Load steps": [
+            3,
+            4
+        ]
+    },
+    "preconsolidation": {
+        "Preconsolidation stress [kPa]": 50,
+        "method": "CASAGRANDE"
+    },
+    "loadsteps": [
+        {
+            "Load step": 0,
+            "Step type": "SEATING",
+            "Start stress [kPa]": 0.0,
+            "End stress [kPa]": 1.26,
+            "Height at end of step [mm]": 19.997,
+            "Void ratio at end of step [-]": 0.8716,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.001,
+                    0.003,
+                    0.003,
+                    0.003,
+                    0.003
+                ]
+            }
+        },
+        {
+            "Load step": 1,
+            "Step type": "LOADING",
+            "Start stress [kPa]": 1.26,
+            "End stress [kPa]": 32.14,
+            "Height at end of step [mm]": 19.395,
+            "Void ratio at end of step [-]": 0.8153,
+            "Compression index [-]": 0.04,
+            "Coefficient of volume compressibility [1/MPa]": 0.9746,
+            "Constrained modulus [MPa]": 1.03,
+            "cv_logtime": {
+                "cv [m2/year]": 2.886,
+                "Drainage path length [mm]": 9.848,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d50 [mm]": 0.2769,
+                    "d100 [mm]": 0.5538,
+                    "t50 [s]": 208.9
+                }
+            },
+            "cv_roottime": {
+                "cv [m2/year]": 2.933,
+                "Drainage path length [mm]": 9.848,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d90 [mm]": 0.4985,
+                    "t90 [s]": 885.0
+                }
+            },
+            "Secondary compression index [-]": 0.00229,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    86400
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    0.02,
+                    0.048,
+                    0.076,
+                    0.152,
+                    0.303,
+                    0.503,
+                    0.568,
+                    0.583,
+                    0.602
+                ]
+            }
+        },
+        {
+            "Load step": 2,
+            "Step type": "LOADING",
+            "Start stress [kPa]": 32.14,
+            "End stress [kPa]": 63.03,
+            "Height at end of step [mm]": 18.99,
+            "Void ratio at end of step [-]": 0.7773,
+            "Compression index [-]": 0.1296,
+            "Coefficient of volume compressibility [1/MPa]": 0.676,
+            "Constrained modulus [MPa]": 1.48,
+            "cv_logtime": {
+                "cv [m2/year]": 1.059,
+                "Drainage path length [mm]": 9.596,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d50 [mm]": 0.1823,
+                    "d100 [mm]": 0.3645,
+                    "t50 [s]": 540.4
+                }
+            },
+            "cv_roottime": {
+                "cv [m2/year]": 0.872,
+                "Drainage path length [mm]": 9.596,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d90 [mm]": 0.3281,
+                    "t90 [s]": 2826.4
+                }
+            },
+            "Secondary compression index [-]": 0.00253,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    86400
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    0.008,
+                    0.021,
+                    0.032,
+                    0.065,
+                    0.129,
+                    0.246,
+                    0.361,
+                    0.384,
+                    0.405
+                ]
+            }
+        },
+        {
+            "Load step": 3,
+            "Step type": "LOADING",
+            "Start stress [kPa]": 63.03,
+            "End stress [kPa]": 124.81,
+            "Height at end of step [mm]": 18.039,
+            "Void ratio at end of step [-]": 0.6883,
+            "Compression index [-]": 0.3,
+            "Coefficient of volume compressibility [1/MPa]": 0.8106,
+            "Constrained modulus [MPa]": 1.23,
+            "cv_logtime": {
+                "cv [m2/year]": 0.752,
+                "Drainage path length [mm]": 9.257,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d50 [mm]": 0.4279,
+                    "d100 [mm]": 0.8559,
+                    "t50 [s]": 708.2
+                }
+            },
+            "cv_roottime": {
+                "cv [m2/year]": 0.699,
+                "Drainage path length [mm]": 9.257,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d90 [mm]": 0.7703,
+                    "t90 [s]": 3279.4
+                }
+            },
+            "Secondary compression index [-]": 0.00637,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    86400
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    0.016,
+                    0.04,
+                    0.064,
+                    0.128,
+                    0.257,
+                    0.498,
+                    0.807,
+                    0.898,
+                    0.951
+                ]
+            }
+        },
+        {
+            "Load step": 4,
+            "Step type": "UNLOADING",
+            "Start stress [kPa]": 124.81,
+            "End stress [kPa]": 32.14,
+            "Height at end of step [mm]": 18.26,
+            "Void ratio at end of step [-]": 0.709,
+            "Swelling index [-]": 0.0351,
+            "Coefficient of volume compressibility [1/MPa]": 0.1322,
+            "Constrained modulus [MPa]": 7.56,
+            "cv_logtime": {
+                "cv [m2/year]": 3.529,
+                "Drainage path length [mm]": 9.075,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d50 [mm]": -0.1105,
+                    "d100 [mm]": -0.221,
+                    "t50 [s]": 145.1
+                }
+            },
+            "cv_roottime": {
+                "cv [m2/year]": 2.982,
+                "Drainage path length [mm]": 9.075,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d90 [mm]": -0.1989,
+                    "t90 [s]": 739.0
+                }
+            },
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    86400
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    -0.01,
+                    -0.024,
+                    -0.038,
+                    -0.076,
+                    -0.149,
+                    -0.215,
+                    -0.221,
+                    -0.221,
+                    -0.221
+                ]
+            }
+        },
+        {
+            "Load step": 5,
+            "Step type": "RELOADING",
+            "Start stress [kPa]": 32.14,
+            "End stress [kPa]": 124.81,
+            "Height at end of step [mm]": 18.008,
+            "Void ratio at end of step [-]": 0.6854,
+            "Compression index [-]": 0.04,
+            "Coefficient of volume compressibility [1/MPa]": 0.1489,
+            "Constrained modulus [MPa]": 6.71,
+            "cv_logtime": {
+                "cv [m2/year]": 2.425,
+                "Drainage path length [mm]": 9.067,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d50 [mm]": 0.1184,
+                    "d100 [mm]": 0.2369,
+                    "t50 [s]": 210.8
+                }
+            },
+            "cv_roottime": {
+                "cv [m2/year]": 2.462,
+                "Drainage path length [mm]": 9.067,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d90 [mm]": 0.2132,
+                    "t90 [s]": 893.7
+                }
+            },
+            "Secondary compression index [-]": 0.00072,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    86400
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    0.008,
+                    0.021,
+                    0.032,
+                    0.064,
+                    0.129,
+                    0.214,
+                    0.241,
+                    0.246,
+                    0.252
+                ]
+            }
+        },
+        {
+            "Load step": 6,
+            "Step type": "LOADING",
+            "Start stress [kPa]": 124.81,
+            "End stress [kPa]": 279.25,
+            "Height at end of step [mm]": 16.887,
+            "Void ratio at end of step [-]": 0.5805,
+            "Compression index [-]": 0.3,
+            "Coefficient of volume compressibility [1/MPa]": 0.4031,
+            "Constrained modulus [MPa]": 2.48,
+            "cv_logtime": {
+                "cv [m2/year]": 0.661,
+                "Drainage path length [mm]": 8.724,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d50 [mm]": 0.5045,
+                    "d100 [mm]": 1.0089,
+                    "t50 [s]": 716.2
+                }
+            },
+            "cv_roottime": {
+                "cv [m2/year]": 0.618,
+                "Drainage path length [mm]": 8.724,
+                "construction": {
+                    "d0 [mm]": 0.0,
+                    "d90 [mm]": 0.908,
+                    "t90 [s]": 3297.6
+                }
+            },
+            "Secondary compression index [-]": 0.00746,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    1,
+                    6,
+                    15,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    86400
+                ],
+                "Height change [mm]": [
+                    0.0,
+                    0.019,
+                    0.048,
+                    0.075,
+                    0.151,
+                    0.301,
+                    0.583,
+                    0.949,
+                    1.059,
+                    1.121
+                ]
+            }
+        }
+    ],
+    "quality": {
+        "quality_class": "B",
+        "quality_score": 75
+    },
+    "processing": {
+        "processing_remarks": "cv from root-time method used for reporting",
+        "processed_by": "Bruno Stuyts",
+        "processing_date": "20/09/2023"
+    }
+}

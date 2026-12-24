@@ -1,0 +1,362 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/oedometer_ilt_processed.json-schema",
+    "title": "Incremental loading oedometer test processed data",
+    "description": "JSON schema for processed data of the one-dimensional consolidation test with incremental loading (ASTM D2435). Height changes are positive for compression. Stresses are the applied total stresses (equal to the effective stresses at the end of each load step).",
+    "type": "object",
+    "$defs": {
+        "specimen_state": {
+            "type": "object",
+            "properties": {
+                "Height [mm]": {
+                    "description": "Height of the specimen",
+                    "type": "number"
+                },
+                "Water content [%]": {
+                    "description": "Water content of the specimen",
+                    "type": "number"
+                },
+                "Wet density [kg/m3]": {
+                    "description": "Wet density of the specimen",
+                    "type": "number"
+                },
+                "Dry density [kg/m3]": {
+                    "description": "Dry density of the specimen",
+                    "type": "number"
+                },
+                "Void ratio [-]": {
+                    "description": "Void ratio of the specimen",
+                    "type": "number"
+                },
+                "Saturation [%]": {
+                    "description": "Degree of saturation of the specimen",
+                    "type": "number"
+                }
+            },
+            "required": ["Height [mm]", "Water content [%]", "Wet density [kg/m3]", "Dry density [kg/m3]", "Void ratio [-]", "Saturation [%]"]
+        },
+        "fit_index": {
+            "type": "object",
+            "properties": {
+                "Value [-]": {
+                    "description": "Slope of the e-log(p') curve over the selected load steps (positive)",
+                    "type": "number"
+                },
+                "Load steps": {
+                    "description": "Load step numbers whose end-of-step points were used for the fit",
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "minItems": 2,
+                    "uniqueItems": true
+                }
+            },
+            "required": ["Value [-]", "Load steps"]
+        },
+        "two_points": {
+            "description": "Two points defining a straight line in the construction",
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "cv_logtime": {
+            "description": "Coefficient of consolidation from the log-time (Casagrande) method",
+            "type": "object",
+            "properties": {
+                "cv [m2/year]": {
+                    "description": "Coefficient of consolidation",
+                    "type": "number"
+                },
+                "Drainage path length [mm]": {
+                    "description": "Drainage path length used in the calculation (half the average specimen height for double drainage)",
+                    "type": "number"
+                },
+                "construction": {
+                    "description": "Optional construction on the height change vs log(time) curve (height changes since the start of the load step); not always available, e.g. for tests performed by external laboratories",
+                    "type": "object",
+                    "properties": {
+                        "d0 [mm]": {
+                            "description": "Corrected height change at the start of primary consolidation",
+                            "type": "number"
+                        },
+                        "d50 [mm]": {
+                            "description": "Height change at 50% primary consolidation",
+                            "type": "number"
+                        },
+                        "d100 [mm]": {
+                            "description": "Height change at the end of primary consolidation",
+                            "type": "number"
+                        },
+                        "t50 [s]": {
+                            "description": "Time to 50% primary consolidation",
+                            "type": "number"
+                        },
+                        "Tangent primary consolidation": {
+                            "description": "Two points (time [s] and height change [mm]) on the tangent to the steepest part of the curve",
+                            "type": "object",
+                            "properties": {
+                                "Time [s]": {"$ref": "#/$defs/two_points"},
+                                "Height change [mm]": {"$ref": "#/$defs/two_points"}
+                            },
+                            "required": ["Time [s]", "Height change [mm]"]
+                        },
+                        "Tangent secondary compression": {
+                            "description": "Two points (time [s] and height change [mm]) on the tangent to the secondary compression part of the curve",
+                            "type": "object",
+                            "properties": {
+                                "Time [s]": {"$ref": "#/$defs/two_points"},
+                                "Height change [mm]": {"$ref": "#/$defs/two_points"}
+                            },
+                            "required": ["Time [s]", "Height change [mm]"]
+                        }
+                    },
+                    "required": ["d0 [mm]", "d50 [mm]", "d100 [mm]", "t50 [s]"]
+                }
+            },
+            "required": ["cv [m2/year]", "Drainage path length [mm]"]
+        },
+        "cv_roottime": {
+            "description": "Coefficient of consolidation from the root-time (Taylor) method",
+            "type": "object",
+            "properties": {
+                "cv [m2/year]": {
+                    "description": "Coefficient of consolidation",
+                    "type": "number"
+                },
+                "Drainage path length [mm]": {
+                    "description": "Drainage path length used in the calculation (half the average specimen height for double drainage)",
+                    "type": "number"
+                },
+                "construction": {
+                    "description": "Optional construction on the height change vs square root of time curve (height changes since the start of the load step); not always available, e.g. for tests performed by external laboratories",
+                    "type": "object",
+                    "properties": {
+                        "d0 [mm]": {
+                            "description": "Corrected height change at the start of primary consolidation",
+                            "type": "number"
+                        },
+                        "d90 [mm]": {
+                            "description": "Height change at 90% primary consolidation",
+                            "type": "number"
+                        },
+                        "t90 [s]": {
+                            "description": "Time to 90% primary consolidation",
+                            "type": "number"
+                        },
+                        "Initial straight line": {
+                            "description": "Two points (square root of time [s0.5] and height change [mm]) on the straight initial part of the curve",
+                            "type": "object",
+                            "properties": {
+                                "Root time [s0.5]": {"$ref": "#/$defs/two_points"},
+                                "Height change [mm]": {"$ref": "#/$defs/two_points"}
+                            },
+                            "required": ["Root time [s0.5]", "Height change [mm]"]
+                        }
+                    },
+                    "required": ["d0 [mm]", "d90 [mm]", "t90 [s]"]
+                }
+            },
+            "required": ["cv [m2/year]", "Drainage path length [mm]"]
+        }
+    },
+    "properties": {
+        "Mass of solids [g]": {
+            "description": "Dry mass of the specimen (from the final water content determination)",
+            "type": "number"
+        },
+        "Height of solids [mm]": {
+            "description": "Equivalent height of the solids, Ms / (Gs * rho_w * A)",
+            "type": "number"
+        },
+        "initial_state": {
+            "description": "State of the specimen before the test",
+            "$ref": "#/$defs/specimen_state"
+        },
+        "final_state": {
+            "description": "State of the specimen after the test",
+            "$ref": "#/$defs/specimen_state"
+        },
+        "elogp": {
+            "description": "End-of-step points for the e-log(p') chart (one entry per load step, log conversion is done when plotting)",
+            "type": "object",
+            "properties": {
+                "Load step": {
+                    "description": "Load step number",
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "minItems": 1
+                },
+                "Total stress [kPa]": {
+                    "description": "Applied stress at the end of the load step",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                },
+                "Void ratio [-]": {
+                    "description": "Void ratio at the end of the load step",
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": ["Load step", "Total stress [kPa]", "Void ratio [-]"]
+        },
+        "compression_index": {
+            "description": "Compression index Cc from the virgin compression line",
+            "$ref": "#/$defs/fit_index"
+        },
+        "recompression_index": {
+            "description": "Recompression index Cr from the reloading branch",
+            "$ref": "#/$defs/fit_index"
+        },
+        "swelling_index": {
+            "description": "Swelling index Cs from the unloading branch",
+            "$ref": "#/$defs/fit_index"
+        },
+        "preconsolidation": {
+            "description": "Preconsolidation stress derived from the e-log(p') chart",
+            "type": "object",
+            "properties": {
+                "Preconsolidation stress [kPa]": {
+                    "description": "Preconsolidation stress",
+                    "type": "number"
+                },
+                "method": {
+                    "description": "Method used to derive the preconsolidation stress",
+                    "enum": ["CASAGRANDE", "BECKER", "PACHECO_SILVA", "OTHER"]
+                }
+            },
+            "required": ["Preconsolidation stress [kPa]", "method"]
+        },
+        "loadsteps": {
+            "description": "Processing per load step, in order of execution",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Load step": {
+                        "description": "Load step number (refers to the test sequence in the test conditions)",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "Step type": {
+                        "description": "SEATING, LOADING (virgin loading), UNLOADING or RELOADING",
+                        "enum": ["SEATING", "LOADING", "UNLOADING", "RELOADING"]
+                    },
+                    "Start stress [kPa]": {
+                        "description": "Applied stress before the load step",
+                        "type": "number"
+                    },
+                    "End stress [kPa]": {
+                        "description": "Applied stress during the load step",
+                        "type": "number"
+                    },
+                    "Height at end of step [mm]": {
+                        "description": "Specimen height at the end of the load step",
+                        "type": "number"
+                    },
+                    "Void ratio at end of step [-]": {
+                        "description": "Void ratio at the end of the load step",
+                        "type": "number"
+                    },
+                    "Compression index [-]": {
+                        "description": "Change in void ratio per log cycle of stress over this load step (loading and reloading steps)",
+                        "type": "number"
+                    },
+                    "Swelling index [-]": {
+                        "description": "Increase in void ratio per log cycle of stress decrease over this load step (unloading steps)",
+                        "type": "number"
+                    },
+                    "Coefficient of volume compressibility [1/MPa]": {
+                        "description": "mv = (delta e / (1 + e_start)) / delta stress (positive for loading and unloading; required for loading and reloading steps, optional for unloading steps)",
+                        "type": "number"
+                    },
+                    "Constrained modulus [MPa]": {
+                        "description": "Constrained modulus (1 / mv)",
+                        "type": "number"
+                    },
+                    "Secondary compression index [-]": {
+                        "description": "Change in void ratio per log cycle of time after the end of primary consolidation",
+                        "type": "number"
+                    },
+                    "cv_logtime": {
+                        "$ref": "#/$defs/cv_logtime"
+                    },
+                    "cv_roottime": {
+                        "$ref": "#/$defs/cv_roottime"
+                    },
+                    "timeseries": {
+                        "description": "Height change vs time since the start of the load step (optional, e.g. not digitised for tests performed by external laboratories)",
+                        "type": "object",
+                        "properties": {
+                            "Time since start of step [s]": {
+                                "description": "Time since the start of the load step",
+                                "type": "array",
+                                "items": {
+                                    "type": "number"
+                                },
+                                "minItems": 1
+                            },
+                            "Height change [mm]": {
+                                "description": "Height change since the start of the load step (positive for compression)",
+                                "type": "array",
+                                "items": {
+                                    "type": "number"
+                                },
+                                "minItems": 1
+                            }
+                        },
+                        "required": ["Time since start of step [s]", "Height change [mm]"]
+                    }
+                },
+                "required": ["Load step", "Step type", "Start stress [kPa]", "End stress [kPa]", "Height at end of step [mm]", "Void ratio at end of step [-]"],
+                "allOf": [
+                    {
+                        "if": {
+                            "properties": {"Step type": {"enum": ["LOADING", "RELOADING"]}},
+                            "required": ["Step type"]
+                        },
+                        "then": {
+                            "required": ["Compression index [-]", "Coefficient of volume compressibility [1/MPa]", "Constrained modulus [MPa]"],
+                            "anyOf": [
+                                {"required": ["cv_logtime"]},
+                                {"required": ["cv_roottime"]}
+                            ]
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {"Step type": {"const": "UNLOADING"}},
+                            "required": ["Step type"]
+                        },
+                        "then": {
+                            "required": ["Swelling index [-]"]
+                        }
+                    }
+                ]
+            },
+            "minItems": 1
+        },
+        "quality": {
+            "description": "Test processing quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "processing": {
+            "description": "Test processing metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/processing.json-schema"
+        }
+    },
+    "required": ["Mass of solids [g]", "Height of solids [mm]", "initial_state", "final_state", "elogp", "compression_index", "loadsteps", "quality", "processing"]
+}

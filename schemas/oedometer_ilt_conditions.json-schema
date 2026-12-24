@@ -1,0 +1,71 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/oedometer_ilt_conditions.json-schema",
+    "title": "Test conditions for the incremental loading oedometer test",
+    "description": "JSON schema for test conditions of the one-dimensional consolidation test with incremental loading (ASTM D2435). Entered before test execution to instruct the technicians.",
+    "type": "object",
+    "properties": {
+        "Apparatus ID": {
+            "description": "Name or ID of the oedometer apparatus used for the test",
+            "type": "string"
+        },
+        "Sample diameter [mm]": {
+            "description": "Diameter of the specimen (inside diameter of the oedometer ring)",
+            "type": "number",
+            "exclusiveMinimum": 0
+        },
+        "Specific gravity solids [-]": {
+            "description": "Specific gravity used for void ratio calculation [-]",
+            "type": "number",
+            "exclusiveMinimum": 0
+        },
+        "Specific gravity source": {
+            "description": "Whether the specific gravity was measured on the sample (MEASURED) or assumed (ASSUMED)",
+            "enum": ["MEASURED", "ASSUMED"]
+        },
+        "test_sequence": {
+            "description": "Planned sequence of load steps, in order of execution",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Load step": {
+                        "description": "Sequence number of the load step (0 for the seating step)",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "Step type": {
+                        "description": "SEATING (initial load, swelling is prevented or measured under this load), LOADING (virgin loading), UNLOADING or RELOADING",
+                        "enum": ["SEATING", "LOADING", "UNLOADING", "RELOADING"]
+                    },
+                    "Main load [g]": {
+                        "description": "Weight to be placed on the load hanger",
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "Total stress [kPa]": {
+                        "description": "Target applied vertical stress for the load step",
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "Planned duration [h]": {
+                        "description": "Planned duration of the load step",
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    }
+                },
+                "required": ["Load step", "Step type"],
+                "anyOf": [
+                    {"required": ["Main load [g]"]},
+                    {"required": ["Total stress [kPa]"]}
+                ]
+            },
+            "minItems": 1
+        },
+        "remarks": {
+            "description": "Metadata for test conditions",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/testconditions.json-schema"
+        }
+    },
+    "required": ["Apparatus ID", "Sample diameter [mm]", "Specific gravity solids [-]", "Specific gravity source", "test_sequence", "remarks"]
+}

@@ -36,6 +36,12 @@ check-jsonschema --no-cache --schemafile ../schemas/mindensity_processed.json-sc
 
 check-jsonschema --no-cache --schemafile ../schemas/mindensity_rawdata.json-schema mindensity_rawdata.json
 
+check-jsonschema --no-cache --schemafile ../schemas/oedometer_ilt_conditions.json-schema oedometer_ilt_conditions.json
+
+check-jsonschema --no-cache --schemafile ../schemas/oedometer_ilt_processed.json-schema oedometer_ilt_processed.json
+
+check-jsonschema --no-cache --schemafile ../schemas/oedometer_ilt_rawdata.json-schema oedometer_ilt_rawdata.json
+
 check-jsonschema --no-cache --schemafile ../schemas/organiccontent_processed.json-schema organiccontent_processed.json
 
 check-jsonschema --no-cache --schemafile ../schemas/organiccontent_rawdata.json-schema organiccontent_rawdata.json

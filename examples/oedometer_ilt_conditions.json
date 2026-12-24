@@ -1,0 +1,62 @@
+{
+    "Apparatus ID": "OED-3",
+    "Sample diameter [mm]": 63.59,
+    "Specific gravity solids [-]": 2.68,
+    "Specific gravity source": "ASSUMED",
+    "test_sequence": [
+        {
+            "Load step": 0,
+            "Step type": "SEATING",
+            "Main load [g]": 0,
+            "Total stress [kPa]": 1.3,
+            "Planned duration [h]": 1
+        },
+        {
+            "Load step": 1,
+            "Step type": "LOADING",
+            "Main load [g]": 1000,
+            "Total stress [kPa]": 32.1,
+            "Planned duration [h]": 24
+        },
+        {
+            "Load step": 2,
+            "Step type": "LOADING",
+            "Main load [g]": 2000,
+            "Total stress [kPa]": 63.0,
+            "Planned duration [h]": 24
+        },
+        {
+            "Load step": 3,
+            "Step type": "LOADING",
+            "Main load [g]": 4000,
+            "Total stress [kPa]": 124.8,
+            "Planned duration [h]": 24
+        },
+        {
+            "Load step": 4,
+            "Step type": "UNLOADING",
+            "Main load [g]": 1000,
+            "Total stress [kPa]": 32.1,
+            "Planned duration [h]": 24
+        },
+        {
+            "Load step": 5,
+            "Step type": "RELOADING",
+            "Main load [g]": 4000,
+            "Total stress [kPa]": 124.8,
+            "Planned duration [h]": 24
+        },
+        {
+            "Load step": 6,
+            "Step type": "LOADING",
+            "Main load [g]": 9000,
+            "Total stress [kPa]": 279.3,
+            "Planned duration [h]": 24
+        }
+    ],
+    "remarks": {
+        "condition_remarks": "Inundate under seating load, add load if swelling is observed",
+        "condition_remarks_by": "Bruno Stuyts",
+        "condition_remarks_date": "06/09/2023"
+    }
+}
