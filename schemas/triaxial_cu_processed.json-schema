@@ -1,0 +1,271 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/triaxial_cu_processed.json-schema",
+    "title": "Consolidated undrained triaxial test processed data",
+    "description": "JSON schema for processed data of a single consolidated undrained triaxial test with pore pressure measurement (BS EN ISO 17892-9). The focus is on the shearing stage time series, from which the stress-strain, pore pressure and stress path graphs are made. Pressures and stresses are gauge pressures (relative to atmospheric pressure).",
+    "type": "object",
+    "$defs": {
+        "column": {
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 1
+        },
+        "specimen_state": {
+            "type": "object",
+            "properties": {
+                "Height [mm]": {
+                    "description": "Height of the specimen",
+                    "type": "number"
+                },
+                "Diameter [mm]": {
+                    "description": "Diameter of the specimen",
+                    "type": "number"
+                },
+                "Water content [%]": {
+                    "description": "Water content of the specimen",
+                    "type": "number"
+                },
+                "Bulk density [kg/m3]": {
+                    "description": "Bulk (wet) density of the specimen",
+                    "type": "number"
+                },
+                "Dry density [kg/m3]": {
+                    "description": "Dry density of the specimen",
+                    "type": "number"
+                },
+                "Void ratio [-]": {
+                    "description": "Void ratio of the specimen",
+                    "type": "number"
+                },
+                "Saturation [%]": {
+                    "description": "Degree of saturation of the specimen",
+                    "type": "number"
+                }
+            }
+        },
+        "shear_point": {
+            "type": "object",
+            "properties": {
+                "Deviatoric stress [kPa]": {
+                    "description": "Corrected deviatoric stress q = axial total stress - radial total stress",
+                    "type": "number"
+                },
+                "Axial strain [%]": {
+                    "description": "Axial strain since the start of shearing",
+                    "type": "number"
+                },
+                "Pore pressure [kPa]": {
+                    "description": "Pore pressure",
+                    "type": "number"
+                },
+                "Axial effective stress [kPa]": {
+                    "description": "Axial effective stress",
+                    "type": "number"
+                },
+                "Radial effective stress [kPa]": {
+                    "description": "Radial effective stress",
+                    "type": "number"
+                },
+                "Mean effective stress [kPa]": {
+                    "description": "Mean effective stress p' = (axial effective stress + 2 x radial effective stress) / 3",
+                    "type": "number"
+                },
+                "Effective principal stress ratio [-]": {
+                    "description": "Ratio of axial to radial effective stress",
+                    "type": "number"
+                },
+                "Pore pressure coefficient A [-]": {
+                    "description": "Skempton pore pressure coefficient A (excess pore pressure change / deviatoric stress change during shearing)",
+                    "type": "number"
+                },
+                "Undrained shear strength [kPa]": {
+                    "description": "Undrained shear strength (half the deviatoric stress)",
+                    "type": "number"
+                },
+                "Time since start of shearing [h]": {
+                    "description": "Time from the start of shearing to this point",
+                    "type": "number"
+                }
+            },
+            "required": ["Deviatoric stress [kPa]", "Axial strain [%]"]
+        }
+    },
+    "properties": {
+        "initial_state": {
+            "description": "State of the specimen before the test (optional)",
+            "$ref": "#/$defs/specimen_state"
+        },
+        "final_state": {
+            "description": "State of the specimen after the test (optional)",
+            "$ref": "#/$defs/specimen_state"
+        },
+        "Final B-value [-]": {
+            "description": "B-value at the end of saturation (optional)",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+        },
+        "consolidation": {
+            "description": "Results per consolidation step (optional)",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                        "Step": {
+                            "description": "Consolidation step number (refers to the test sequence in the test conditions)",
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "t90 [s]": {
+                            "description": "Time to 90% primary consolidation from the root-time method",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "t50 [s]": {
+                            "description": "Time to 50% primary consolidation from the log-time method",
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "Axial effective stress at end of step [kPa]": {
+                            "description": "Axial effective stress at the end of the consolidation step",
+                            "type": "number"
+                        },
+                        "Radial effective stress at end of step [kPa]": {
+                            "description": "Radial effective stress at the end of the consolidation step",
+                            "type": "number"
+                        },
+                        "Axial strain [%]": {
+                            "description": "Axial strain during the consolidation step",
+                            "type": "number"
+                        },
+                        "Volumetric strain [%]": {
+                            "description": "Volumetric strain during the consolidation step (positive for volume decrease)",
+                            "type": "number"
+                        },
+                        "Void ratio at end of step [-]": {
+                            "description": "Void ratio at the end of the consolidation step",
+                            "type": "number"
+                        }
+                },
+                "required": ["Step"]
+            },
+            "minItems": 1
+        },
+        "shearing": {
+            "description": "Results per shearing step, in order of execution",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Step": {
+                        "description": "Shearing step number (refers to the test sequence in the test conditions)",
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "timeseries": {
+                        "description": "Processed readings of the shearing step. All arrays have one entry per reading.",
+                        "type": "object",
+                        "properties": {
+                            "Axial strain [%]": {
+                                "description": "Axial strain since the start of shearing (positive for shortening)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Axial total stress [kPa]": {
+                                "description": "Corrected axial total stress",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Axial effective stress [kPa]": {
+                                "description": "Corrected axial effective stress",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Radial total stress [kPa]": {
+                                "description": "Corrected radial total stress (cell pressure)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Radial effective stress [kPa]": {
+                                "description": "Corrected radial effective stress",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Pore pressure [kPa]": {
+                                "description": "Pore pressure",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Mean effective stress [kPa]": {
+                                "description": "Mean effective stress p' = (axial effective stress + 2 x radial effective stress) / 3",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Deviatoric stress [kPa]": {
+                                "description": "Corrected deviatoric stress q = axial total stress - radial total stress",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Time since start of step [s]": {
+                                "description": "Time since the start of the shearing step (optional)",
+                                "$ref": "#/$defs/column"
+                            }
+                        },
+                        "required": ["Axial strain [%]", "Axial total stress [kPa]", "Axial effective stress [kPa]", "Radial total stress [kPa]", "Radial effective stress [kPa]", "Pore pressure [kPa]", "Mean effective stress [kPa]", "Deviatoric stress [kPa]"]
+                    },
+                    "corrections": {
+                        "description": "Corrections applied during processing (optional, not always reported)",
+                        "type": "object",
+                        "properties": {
+                            "Area correction": {
+                                "description": "Area correction applied during shearing: CYLINDRICAL (right cylinder), PARABOLIC (barrelling), SHEAR_PLANE (sliding on a shear plane) or OTHER",
+                                "enum": ["CYLINDRICAL", "PARABOLIC", "SHEAR_PLANE", "OTHER"]
+                            },
+                            "Membrane thickness [mm]": {
+                                "description": "Membrane thickness used for the membrane correction",
+                                "type": "number"
+                            },
+                            "Membrane Young's modulus [kPa]": {
+                                "description": "Membrane Young's modulus used for the membrane correction",
+                                "type": "number"
+                            },
+                            "Vertical membrane correction at failure [kPa]": {
+                                "description": "Correction of the axial stress for the membrane at the failure point",
+                                "type": "number"
+                            },
+                            "Horizontal membrane correction at failure [kPa]": {
+                                "description": "Correction of the radial stress for the membrane at the failure point",
+                                "type": "number"
+                            },
+                            "Side drain correction at failure [kPa]": {
+                                "description": "Correction of the axial stress for the side drains at the failure point",
+                                "type": "number"
+                            },
+                            "Ram friction correction [N]": {
+                                "description": "Correction of the axial force for ram friction (external load cell)",
+                                "type": "number"
+                            },
+                            "Correction remarks": {
+                                "description": "Description of the correction methods applied",
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "required": ["Step", "timeseries"]
+            },
+            "minItems": 1
+        },
+        "peak": {
+            "description": "Point of maximum deviatoric stress (optional)",
+            "$ref": "#/$defs/shear_point"
+        },
+        "residual": {
+            "description": "Residual (end of test or large-strain) deviatoric stress (optional)",
+            "$ref": "#/$defs/shear_point"
+        },
+        "quality": {
+            "description": "Test processing quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "processing": {
+            "description": "Test processing metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/processing.json-schema"
+        }
+    },
+    "required": ["shearing", "quality", "processing"]
+}

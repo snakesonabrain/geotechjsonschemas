@@ -1,0 +1,421 @@
+{
+    "device_settings": {
+        "Load cell position": "INTERNAL",
+        "Pore pressure measurement": "BASE",
+        "Volume change measurement": "BACK_PRESSURE_CONTROLLER"
+    },
+    "specimen": {
+        "Preparation method": "UNDISTURBED_EXTRUDED",
+        "Sample orientation": "VERTICAL",
+        "Initial diameter [mm]": [
+            50.02,
+            49.96,
+            50.05
+        ],
+        "Initial height [mm]": [
+            104.12,
+            104.08
+        ],
+        "Initial mass [g]": 389.42,
+        "Final mass [g]": 377.58,
+        "Side drains": "SPIRAL",
+        "Membrane thickness [mm]": 0.3
+    },
+    "watercontent_initial": [
+        {
+            "Container ID": "C11",
+            "Container mass [g]": 21.37,
+            "Mass container and wet soil [g]": 74.92,
+            "Mass container and dry soil [g]": 62.18
+        },
+        {
+            "Container ID": "C12",
+            "Container mass [g]": 20.85,
+            "Mass container and wet soil [g]": 69.4,
+            "Mass container and dry soil [g]": 57.86
+        }
+    ],
+    "watercontent_final": {
+        "Container ID": "F3",
+        "Container mass [g]": 45.1,
+        "Mass container and wet soil [g]": 422.68,
+        "Mass container and dry soil [g]": 341.92
+    },
+    "failure": {
+        "Failure mode": "SEMI_PLASTIC",
+        "Failure features": [
+            "BULGING",
+            "SINGLE_SHEAR_PLANE"
+        ],
+        "Shear plane inclination [deg]": 58,
+        "Photo": "TRX2_after_shearing.jpg"
+    },
+    "saturation": [
+        {
+            "Step": 1,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    7200,
+                    14400,
+                    21600,
+                    28800,
+                    36000,
+                    43200
+                ],
+                "Cell pressure [kPa]": [
+                    10,
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "Back pressure [kPa]": [
+                    0,
+                    50,
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Pore pressure [kPa]": [
+                    0,
+                    50,
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Volume change [cm3]": [
+                    -0.0,
+                    -0.3,
+                    -0.6,
+                    -0.9,
+                    -1.2,
+                    -1.5,
+                    -1.8
+                ]
+            },
+            "bvalue_checks": [
+                {
+                    "Cell pressure before [kPa]": 310,
+                    "Cell pressure after [kPa]": 360,
+                    "Pore pressure before [kPa]": 300.0,
+                    "Pore pressure after [kPa]": 348.2
+                }
+            ]
+        }
+    ],
+    "consolidation": [
+        {
+            "Step": 2,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    60,
+                    240,
+                    900,
+                    3600,
+                    14400,
+                    43200,
+                    86400
+                ],
+                "Cell pressure [kPa]": [
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400
+                ],
+                "Back pressure [kPa]": [
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300
+                ],
+                "Pore pressure [kPa]": [
+                    396.0,
+                    395.4,
+                    393.5,
+                    386.9,
+                    364.4,
+                    319.4,
+                    300.8,
+                    300.0
+                ],
+                "Volume change [cm3]": [
+                    0.0,
+                    0.065,
+                    0.258,
+                    0.933,
+                    3.231,
+                    7.821,
+                    9.719,
+                    9.799
+                ],
+                "Axial force [N]": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "Axial displacement [mm]": [
+                    0.0,
+                    0.008,
+                    0.032,
+                    0.114,
+                    0.396,
+                    0.958,
+                    1.19,
+                    1.2
+                ]
+            }
+        },
+        {
+            "Step": 3,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    21600,
+                    43200,
+                    64800,
+                    86400,
+                    108000,
+                    129600,
+                    151200,
+                    172800
+                ],
+                "Cell pressure [kPa]": [
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400
+                ],
+                "Back pressure [kPa]": [
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300,
+                    300
+                ],
+                "Pore pressure [kPa]": [
+                    302.0,
+                    302.0,
+                    302.0,
+                    302.0,
+                    300.5,
+                    300.5,
+                    300.5,
+                    300.5,
+                    300.5
+                ],
+                "Volume change [cm3]": [
+                    0.0,
+                    0.512,
+                    1.025,
+                    1.538,
+                    2.05,
+                    2.562,
+                    3.075,
+                    3.587,
+                    4.1
+                ],
+                "Axial force [N]": [
+                    0.0,
+                    29.5,
+                    58.9,
+                    88.4,
+                    117.8,
+                    117.8,
+                    117.8,
+                    117.8,
+                    117.8
+                ],
+                "Axial displacement [mm]": [
+                    0.0,
+                    0.113,
+                    0.225,
+                    0.338,
+                    0.45,
+                    0.562,
+                    0.675,
+                    0.787,
+                    0.9
+                ]
+            }
+        }
+    ],
+    "shearing": [
+        {
+            "Step": 4,
+            "timeseries": {
+                "Time since start of step [s]": [
+                    0,
+                    720,
+                    1800,
+                    3600,
+                    7200,
+                    10800,
+                    14400,
+                    21600,
+                    28800,
+                    36000,
+                    43200,
+                    57600,
+                    72000,
+                    86400,
+                    108000,
+                    129600,
+                    144000
+                ],
+                "Cell pressure [kPa]": [
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400
+                ],
+                "Pore pressure [kPa]": [
+                    300.0,
+                    303.0,
+                    307.0,
+                    312.6,
+                    320.9,
+                    326.2,
+                    329.6,
+                    333.1,
+                    334.2,
+                    334.4,
+                    334.1,
+                    333.2,
+                    332.0,
+                    330.8,
+                    329.0,
+                    327.2,
+                    326.0
+                ],
+                "Back pressure [kPa]": [
+                    300.0,
+                    303.0,
+                    307.0,
+                    312.6,
+                    320.9,
+                    326.2,
+                    329.6,
+                    333.1,
+                    334.2,
+                    334.4,
+                    334.1,
+                    333.2,
+                    332.0,
+                    330.8,
+                    329.0,
+                    327.2,
+                    326.0
+                ],
+                "Volume change [cm3]": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "Axial force [N]": [
+                    117.8,
+                    135.5,
+                    158.7,
+                    189.9,
+                    232.1,
+                    257.0,
+                    272.1,
+                    287.4,
+                    294.5,
+                    299.0,
+                    302.7,
+                    306.0,
+                    309.4,
+                    312.8,
+                    318.3,
+                    324.2,
+                    328.4
+                ],
+                "Axial displacement [mm]": [
+                    0.0,
+                    0.102,
+                    0.255,
+                    0.51,
+                    1.02,
+                    1.53,
+                    2.04,
+                    3.06,
+                    4.08,
+                    5.1,
+                    6.12,
+                    8.16,
+                    10.2,
+                    12.24,
+                    15.3,
+                    18.36,
+                    20.4
+                ]
+            }
+        }
+    ],
+    "quality": {
+        "quality_class": "A",
+        "quality_score": 90
+    },
+    "execution": {
+        "execution_remarks": "B-value 0.96 at the end of saturation. No membrane leakage observed.",
+        "executed_by": "BS",
+        "execution_date": "05/01/2027"
+    }
+}

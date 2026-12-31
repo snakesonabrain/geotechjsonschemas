@@ -1,0 +1,59 @@
+{
+    "Apparatus ID": "TRX-2",
+    "Specimen diameter [mm]": 50.0,
+    "Specimen height [mm]": 104,
+    "Specific gravity solids [-]": 2.7,
+    "Specific gravity source": "ASSUMED",
+    "test_sequence": [
+        {
+            "Step": 1,
+            "Step type": "SATURATION",
+            "Maximum cell pressure [kPa]": 310,
+            "Maximum back pressure [kPa]": 300,
+            "Pressure increment [kPa]": 50,
+            "Target B-value [-]": 0.95,
+            "Planned duration [h]": 48
+        },
+        {
+            "Step": 2,
+            "Step type": "CONSOLIDATION",
+            "Consolidation type": "ISOTROPIC",
+            "Axial effective stress [kPa]": 100,
+            "Radial effective stress [kPa]": 100,
+            "Back pressure [kPa]": 300,
+            "Drainage boundaries": [
+                "TOP",
+                "BASE",
+                "RADIAL"
+            ],
+            "Planned duration [h]": 24
+        },
+        {
+            "Step": 3,
+            "Step type": "CONSOLIDATION",
+            "Consolidation type": "ANISOTROPIC",
+            "Axial effective stress [kPa]": 160,
+            "Radial effective stress [kPa]": 100,
+            "Back pressure [kPa]": 300,
+            "Stress application rate [kPa/h]": 2.5,
+            "Drainage boundaries": [
+                "TOP",
+                "BASE",
+                "RADIAL"
+            ],
+            "Planned duration [h]": 48
+        },
+        {
+            "Step": 4,
+            "Step type": "SHEARING",
+            "Shearing direction": "COMPRESSION",
+            "Strain rate [%/h]": 0.5,
+            "Final axial strain [%]": 20
+        }
+    ],
+    "remarks": {
+        "condition_remarks": "Anisotropic consolidation to K = 0.625 before undrained compression; check B-value before consolidation.",
+        "condition_remarks_by": "BS",
+        "condition_remarks_date": "02/01/2027"
+    }
+}

@@ -70,6 +70,12 @@ check-jsonschema --no-cache --schemafile ../schemas/pycnometer_processed.json-sc
 
 check-jsonschema --no-cache --schemafile ../schemas/pycnometer_rawdata.json-schema pycnometer_rawdata.json
 
+check-jsonschema --no-cache --schemafile ../schemas/triaxial_cu_conditions.json-schema triaxial_cu_conditions.json
+
+check-jsonschema --no-cache --schemafile ../schemas/triaxial_cu_processed.json-schema triaxial_cu_processed.json
+
+check-jsonschema --no-cache --schemafile ../schemas/triaxial_cu_rawdata.json-schema triaxial_cu_rawdata.json
+
 check-jsonschema --no-cache --schemafile ../schemas/watercontent_processed.json-schema watercontent_processed.json
 
 check-jsonschema --no-cache --schemafile ../schemas/watercontent_rawdata.json-schema watercontent_rawdata.json

@@ -1,0 +1,161 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/triaxial_cu_conditions.json-schema",
+    "title": "Test conditions for the consolidated undrained triaxial test",
+    "description": "JSON schema for test conditions of a single consolidated undrained triaxial test with pore pressure measurement (BS EN ISO 17892-9), consolidated isotropically or anisotropically to one combination of axial and radial effective stress. Entered before test execution to instruct the technicians. Pressures are gauge pressures (relative to atmospheric pressure).",
+    "type": "object",
+    "properties": {
+        "Apparatus ID": {
+            "description": "Name or ID of the triaxial apparatus (cell and loading frame) used for the test",
+            "type": "string"
+        },
+        "Specimen diameter [mm]": {
+            "description": "Nominal diameter of the specimen to be prepared",
+            "type": "number",
+            "exclusiveMinimum": 0
+        },
+        "Specimen height [mm]": {
+            "description": "Nominal height of the specimen to be prepared (typically twice the diameter)",
+            "type": "number",
+            "exclusiveMinimum": 0
+        },
+        "Specific gravity solids [-]": {
+            "description": "Specific gravity used for void ratio and saturation calculations [-]",
+            "type": "number",
+            "exclusiveMinimum": 0
+        },
+        "Specific gravity source": {
+            "description": "Whether the specific gravity was measured on the sample (MEASURED) or assumed (ASSUMED)",
+            "enum": ["MEASURED", "ASSUMED"]
+        },
+        "test_sequence": {
+            "description": "Planned sequence of test steps, in order of execution: one or more saturation steps, one or more consolidation steps and one or more shearing steps",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Step": {
+                        "description": "Sequence number of the step (referred to in the raw data time series)",
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "Step type": {
+                        "description": "SATURATION (cell and back pressure incremented up to their maximum values), CONSOLIDATION (drained consolidation to the target effective stresses) or SHEARING (undrained axial loading at constant strain rate)",
+                        "enum": ["SATURATION", "CONSOLIDATION", "SHEARING"]
+                    },
+                    "Planned duration [h]": {
+                        "description": "Planned duration of the step",
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    },
+                    "Maximum cell pressure [kPa]": {
+                        "description": "Maximum cell pressure of the saturation step (cell pressure is incremented up to this value)",
+                        "type": "number"
+                    },
+                    "Maximum back pressure [kPa]": {
+                        "description": "Maximum back pressure of the saturation step (back pressure is incremented up to this value)",
+                        "type": "number"
+                    },
+                    "Pressure increment [kPa]": {
+                        "description": "Planned increment of cell and back pressure during the saturation step",
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    },
+                    "Back pressure [kPa]": {
+                        "description": "Back pressure maintained during the consolidation step",
+                        "type": "number"
+                    },
+                    "Target B-value [-]": {
+                        "description": "B-value to be reached before saturation is considered complete (e.g. 0.95)",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                    },
+                    "Consolidation type": {
+                        "description": "ISOTROPIC (axial effective stress equal to radial effective stress) or ANISOTROPIC",
+                        "enum": ["ISOTROPIC", "ANISOTROPIC"]
+                    },
+                    "Axial effective stress [kPa]": {
+                        "description": "Target axial effective stress at the end of the consolidation step",
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "Radial effective stress [kPa]": {
+                        "description": "Target radial effective stress at the end of the consolidation step",
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "Stress application rate [kPa/h]": {
+                        "description": "Rate at which the effective stresses are ramped to their target values (omit for a single increment)",
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    },
+                    "Drainage boundaries": {
+                        "description": "Drainage boundaries during consolidation: TOP, BASE and/or RADIAL (radial drainage through spiral or vertical strip side drains between the specimen and the membrane; the drain type is recorded in the raw data)",
+                        "type": "array",
+                        "items": {
+                            "enum": ["TOP", "BASE", "RADIAL"]
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                    },
+                    "Shearing direction": {
+                        "description": "COMPRESSION (axial stress increasing) or EXTENSION (axial stress decreasing)",
+                        "enum": ["COMPRESSION", "EXTENSION"]
+                    },
+                    "Strain rate [%/h]": {
+                        "description": "Axial strain rate during shearing",
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    },
+                    "Final axial strain [%]": {
+                        "description": "Axial strain at which the shearing step is ended",
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    }
+                },
+                "required": ["Step", "Step type"],
+                "allOf": [
+                    {
+                        "if": {
+                            "properties": {"Step type": {"const": "SATURATION"}},
+                            "required": ["Step type"]
+                        },
+                        "then": {
+                            "required": ["Maximum cell pressure [kPa]", "Maximum back pressure [kPa]"]
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {"Step type": {"const": "CONSOLIDATION"}},
+                            "required": ["Step type"]
+                        },
+                        "then": {
+                            "required": ["Consolidation type", "Axial effective stress [kPa]", "Radial effective stress [kPa]", "Back pressure [kPa]", "Drainage boundaries"]
+                        }
+                    },
+                    {
+                        "if": {
+                            "properties": {"Step type": {"const": "SHEARING"}},
+                            "required": ["Step type"]
+                        },
+                        "then": {
+                            "required": ["Shearing direction", "Strain rate [%/h]", "Final axial strain [%]"]
+                        }
+                    }
+                ]
+            },
+            "allOf": [
+                {"contains": {"properties": {"Step type": {"const": "SATURATION"}}, "required": ["Step type"]}},
+                {"contains": {"properties": {"Step type": {"const": "CONSOLIDATION"}}, "required": ["Step type"]}},
+                {"contains": {"properties": {"Step type": {"const": "SHEARING"}}, "required": ["Step type"]}}
+            ],
+            "minItems": 3
+        },
+        "remarks": {
+            "description": "Metadata for test conditions",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/testconditions.json-schema"
+        }
+    },
+    "required": ["Apparatus ID", "Specimen diameter [mm]", "Specific gravity solids [-]", "Specific gravity source", "test_sequence", "remarks"]
+}

@@ -1,0 +1,359 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/triaxial_cu_rawdata.json-schema",
+    "title": "Consolidated undrained triaxial test raw data",
+    "description": "JSON schema for raw data of a single consolidated undrained triaxial test with pore pressure measurement (BS EN ISO 17892-9). The readings are split by stage (saturation, consolidation, shearing), with one time series per step of the test sequence. Pressures are gauge pressures (relative to atmospheric pressure).",
+    "type": "object",
+    "$defs": {
+        "column": {
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 1
+        }
+    },
+    "properties": {
+        "device_settings": {
+            "description": "Configuration of the apparatus and sensors",
+            "type": "object",
+            "properties": {
+                "Load cell position": {
+                    "description": "INTERNAL (inside the cell, no ram friction) or EXTERNAL (outside the cell, ram friction and uplift to be corrected)",
+                    "enum": ["INTERNAL", "EXTERNAL"]
+                },
+                "Ram diameter [mm]": {
+                    "description": "Diameter of the loading ram (needed for the uplift correction with an external load cell)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Pore pressure measurement": {
+                    "description": "Location of the pore pressure transducer: BASE, MID_HEIGHT or BACK_PRESSURE_LINE",
+                    "enum": ["BASE", "MID_HEIGHT", "BACK_PRESSURE_LINE"]
+                },
+                "Volume change measurement": {
+                    "description": "Device used to measure the specimen volume change: BACK_PRESSURE_CONTROLLER or VOLUME_GAUGE",
+                    "enum": ["BACK_PRESSURE_CONTROLLER", "VOLUME_GAUGE"]
+                }
+            },
+            "required": ["Load cell position", "Pore pressure measurement", "Volume change measurement"],
+            "if": {
+                "properties": {"Load cell position": {"const": "EXTERNAL"}},
+                "required": ["Load cell position"]
+            },
+            "then": {
+                "required": ["Ram diameter [mm]"]
+            }
+        },
+        "specimen": {
+            "description": "Initial dimensions, mass and set-up of the specimen",
+            "type": "object",
+            "properties": {
+                "Preparation method": {
+                    "description": "UNDISTURBED_TRIMMED, UNDISTURBED_EXTRUDED (pushed from the sampling tube at the specimen diameter), REMOULDED or RECONSTITUTED",
+                    "enum": ["UNDISTURBED_TRIMMED", "UNDISTURBED_EXTRUDED", "REMOULDED", "RECONSTITUTED"]
+                },
+                "Sample orientation": {
+                    "description": "Orientation of the specimen axis with respect to the sample: VERTICAL, HORIZONTAL or INCLINED",
+                    "enum": ["VERTICAL", "HORIZONTAL", "INCLINED"]
+                },
+                "Initial diameter [mm]": {
+                    "description": "Diameter of the specimen before the test: a single value or a list of readings (e.g. top, middle and bottom)",
+                    "anyOf": [
+                        {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                            },
+                            "minItems": 1
+                        }
+                    ]
+                },
+                "Initial height [mm]": {
+                    "description": "Height of the specimen before the test: a single value or a list of readings",
+                    "anyOf": [
+                        {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                            },
+                            "minItems": 1
+                        }
+                    ]
+                },
+                "Initial mass [g]": {
+                    "description": "Mass of the specimen before the test",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Final mass [g]": {
+                    "description": "Mass of the specimen after the test (after removing membrane and drains)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Side drains": {
+                    "description": "Filter paper side drains used: NONE, SPIRAL or VERTICAL_STRIPS",
+                    "enum": ["NONE", "SPIRAL", "VERTICAL_STRIPS"]
+                },
+                "Membrane thickness [mm]": {
+                    "description": "Thickness of the rubber membrane (total thickness if more than one membrane is used)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "Membrane Young's modulus [kPa]": {
+                    "description": "Young's modulus of the membrane, if measured (used for the membrane correction)",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                }
+            },
+            "required": ["Preparation method", "Sample orientation", "Initial diameter [mm]", "Initial height [mm]", "Initial mass [g]", "Final mass [g]", "Side drains", "Membrane thickness [mm]"]
+        },
+        "watercontent_initial": {
+            "description": "Water content determinations on the trimmings before the test (one or more containers)",
+            "type": "array",
+            "items": {
+                "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/watercontent_rawdata.json-schema"
+            },
+            "minItems": 1
+        },
+        "watercontent_final": {
+            "description": "Water content determination on the whole specimen after the test (also gives the dry mass of the solids)",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/watercontent_rawdata.json-schema"
+        },
+        "failure": {
+            "description": "Shape of the specimen after shearing",
+            "type": "object",
+            "properties": {
+                "Failure mode": {
+                    "description": "BRITTLE (distinct shear plane), SEMI_PLASTIC (bulging with shear planes or splitting) or PLASTIC (barrelling without distinct shear plane)",
+                    "enum": ["BRITTLE", "SEMI_PLASTIC", "PLASTIC"]
+                },
+                "Failure features": {
+                    "description": "Features observed on the specimen after shearing",
+                    "type": "array",
+                    "items": {
+                        "enum": ["SINGLE_SHEAR_PLANE", "MULTIPLE_SHEAR_PLANES", "BULGING", "AXIAL_SPLITTING"]
+                    },
+                    "uniqueItems": true
+                },
+                "Shear plane inclination [deg]": {
+                    "description": "Inclination of the main shear plane with respect to the horizontal",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 90
+                },
+                "Photo": {
+                    "description": "File name of the photograph or sketch of the specimen after shearing",
+                    "type": "string"
+                }
+            },
+            "required": ["Failure mode", "Failure features"]
+        },
+        "saturation": {
+            "description": "Saturation steps, in order of execution",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Step": {
+                        "description": "Saturation step number (refers to the test sequence in the test conditions)",
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "timeseries": {
+                        "description": "Readings of the step (chunk of the acquisition software export). All arrays have one entry per reading.",
+                        "type": "object",
+                        "properties": {
+                            "Time since start of step [s]": {
+                                "description": "Time since the start of the step",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Cell pressure [kPa]": {
+                                "description": "Cell pressure",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Back pressure [kPa]": {
+                                "description": "Pressure in the back pressure line",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Pore pressure [kPa]": {
+                                "description": "Pore pressure from a separate transducer at the base or at mid-height (required when the device settings give BASE or MID_HEIGHT)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Volume change [cm3]": {
+                                "description": "Cumulative volume of water expelled from the specimen since the start of the step (positive for volume decrease, negative for water taken up during saturation)",
+                                "$ref": "#/$defs/column"
+                            }
+                        },
+                        "required": ["Time since start of step [s]", "Cell pressure [kPa]", "Back pressure [kPa]"]
+                    },
+                    "bvalue_checks": {
+                        "description": "B-value checks during this saturation step: undrained cell pressure increment and the resulting pore pressure increment",
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "Cell pressure before [kPa]": {
+                                    "description": "Cell pressure before the undrained increment",
+                                    "type": "number"
+                                },
+                                "Cell pressure after [kPa]": {
+                                    "description": "Cell pressure after the undrained increment",
+                                    "type": "number"
+                                },
+                                "Pore pressure before [kPa]": {
+                                    "description": "Pore pressure before the undrained increment",
+                                    "type": "number"
+                                },
+                                "Pore pressure after [kPa]": {
+                                    "description": "Pore pressure after equalisation under the undrained increment",
+                                    "type": "number"
+                                }
+                            },
+                            "required": ["Cell pressure before [kPa]", "Cell pressure after [kPa]", "Pore pressure before [kPa]", "Pore pressure after [kPa]"]
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": ["Step", "timeseries"]
+            },
+            "minItems": 1
+        },
+        "consolidation": {
+            "description": "Consolidation steps, in order of execution",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Step": {
+                        "description": "Consolidation step number (refers to the test sequence in the test conditions)",
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "timeseries": {
+                        "description": "Readings of the step (chunk of the acquisition software export). All arrays have one entry per reading.",
+                        "type": "object",
+                        "properties": {
+                            "Time since start of step [s]": {
+                                "description": "Time since the start of the step",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Cell pressure [kPa]": {
+                                "description": "Cell pressure",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Back pressure [kPa]": {
+                                "description": "Pressure in the back pressure line",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Pore pressure [kPa]": {
+                                "description": "Pore pressure from a separate transducer at the base or at mid-height (required when the device settings give BASE or MID_HEIGHT)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Volume change [cm3]": {
+                                "description": "Cumulative volume of water expelled from the specimen since the start of the step (positive for volume decrease)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Axial force [N]": {
+                                "description": "Axial force measured by the load cell on the loading ram (optional; usually not recorded for isotropic consolidation, needed for anisotropic consolidation)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Axial displacement [mm]": {
+                                "description": "Axial displacement of the loading ram since the start of the step (positive for specimen shortening; optional, usually not recorded for isotropic consolidation)",
+                                "$ref": "#/$defs/column"
+                            }
+                        },
+                        "required": ["Time since start of step [s]", "Cell pressure [kPa]", "Back pressure [kPa]", "Volume change [cm3]"]
+                    }
+                },
+                "required": ["Step", "timeseries"]
+            },
+            "minItems": 1
+        },
+        "shearing": {
+            "description": "Shearing steps, in order of execution",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "Step": {
+                        "description": "Shearing step number (refers to the test sequence in the test conditions)",
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "timeseries": {
+                        "description": "Readings of the step (chunk of the acquisition software export). All arrays have one entry per reading.",
+                        "type": "object",
+                        "properties": {
+                            "Time since start of step [s]": {
+                                "description": "Time since the start of the step",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Cell pressure [kPa]": {
+                                "description": "Cell pressure",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Pore pressure [kPa]": {
+                                "description": "Pore pressure at the location given in the device settings (the back pressure transducer reading with the drainage valve closed for BACK_PRESSURE_LINE)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Back pressure [kPa]": {
+                                "description": "Pressure in the back pressure line",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Volume change [cm3]": {
+                                "description": "Volume change reading of the back pressure line since the start of the step (check on undrained conditions)",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Axial force [N]": {
+                                "description": "Axial force measured by the load cell on the loading ram",
+                                "$ref": "#/$defs/column"
+                            },
+                            "Axial displacement [mm]": {
+                                "description": "Axial displacement of the loading ram since the start of the step (positive for specimen shortening)",
+                                "$ref": "#/$defs/column"
+                            }
+                        },
+                        "required": ["Time since start of step [s]", "Cell pressure [kPa]", "Pore pressure [kPa]", "Axial force [N]", "Axial displacement [mm]"]
+                    }
+                },
+                "required": ["Step", "timeseries"]
+            },
+            "minItems": 1
+        },
+        "quality": {
+            "description": "Test quality score",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/quality_score.json-schema"
+        },
+        "execution": {
+            "description": "Test execution metadata",
+            "$ref": "https://raw.githubusercontent.com/snakesonabrain/geotechjsonschemas/refs/heads/main/schemas/execution.json-schema"
+        }
+    },
+    "if": {
+        "properties": {
+            "device_settings": {
+                "properties": {"Pore pressure measurement": {"enum": ["BASE", "MID_HEIGHT"]}},
+                "required": ["Pore pressure measurement"]
+            }
+        },
+        "required": ["device_settings"]
+    },
+    "then": {
+        "properties": {
+            "saturation": {"items": {"properties": {"timeseries": {"required": ["Pore pressure [kPa]"]}}}},
+            "consolidation": {"items": {"properties": {"timeseries": {"required": ["Pore pressure [kPa]"]}}}}
+        }
+    },
+    "required": ["device_settings", "specimen", "watercontent_initial", "watercontent_final", "failure", "saturation", "consolidation", "shearing", "quality", "execution"]
+}
